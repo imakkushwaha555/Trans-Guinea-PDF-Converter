@@ -6,7 +6,7 @@ from PyInstaller.utils.hooks import collect_all, collect_submodules
 
 
 project_root = Path(SPECPATH).resolve().parent
-release_version = os.environ.get("RELEASE_VERSION", "0.1.2").removeprefix("v")
+release_version = os.environ.get("RELEASE_VERSION", "0.1.4").removeprefix("v")
 datas = [
     (str(project_root / "templates"), "templates"),
     (str(project_root / "static"), "static"),

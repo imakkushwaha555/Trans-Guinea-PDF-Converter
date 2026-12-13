@@ -2,7 +2,7 @@ $ErrorActionPreference = "Stop"
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $projectRoot
-$version = if ($env:RELEASE_VERSION) { $env:RELEASE_VERSION.TrimStart("v") } elseif ($env:GITHUB_REF_NAME) { $env:GITHUB_REF_NAME.TrimStart("v") } else { "0.1.2" }
+$version = if ($env:RELEASE_VERSION) { $env:RELEASE_VERSION.TrimStart("v") } elseif ($env:GITHUB_REF_NAME) { $env:GITHUB_REF_NAME.TrimStart("v") } else { "0.1.4" }
 
 if (-not (Get-Command python -ErrorAction SilentlyContinue)) {
     throw "Python 3.11+ is required to build the Windows package."
@@ -19,20 +19,22 @@ $zipPath = Join-Path $releaseDir "Trans-Guinea-PDF-Converter-$version-portable.z
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 Compress-Archive -Path (Join-Path $projectRoot "dist\Trans-Guinea PDF Converter\*") -DestinationPath $zipPath
 
-$makensis = Get-Command makensis.exe -ErrorAction SilentlyContinue
-$makensisPath = $null
-if ($makensis) { $makensisPath = $makensis.Source }
+$iscc = Get-Command ISCC.exe -ErrorAction SilentlyContinue
+$isccPath = $null
+if ($iscc) { $isccPath = $iscc.Source }
 else {
-    $candidates = @("$env:LOCALAPPDATA\Programs\NSIS\makensis.exe", "${env:ProgramFiles(x86)}\NSIS\makensis.exe", "$env:ProgramFiles\NSIS\makensis.exe")
-    $makensisPath = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+    $candidates = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe")
+    $isccPath = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
 }
-if ($makensisPath) {
-    & $makensisPath "/DMyAppVersion=$version" (Join-Path $projectRoot "packaging\Trans-Guinea-PDF-Converter.nsi")
-} else {
-    Write-Warning "NSIS is not installed; portable ZIP was created but the installer was skipped."
+if (-not $isccPath) {
+    throw "Inno Setup 6 is required to build the Windows installer."
 }
+& $isccPath "/DMyAppVersion=$version" (Join-Path $projectRoot "packaging\Trans-Guinea-PDF-Converter.iss")
+if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed to build the Windows installer." }
+$installerPath = Join-Path $releaseDir "Trans-Guinea-PDF-Converter-Setup-$version.exe"
+if (-not (Test-Path $installerPath)) { throw "Inno Setup did not create the expected installer: $installerPath" }
 
-Get-ChildItem $releaseDir -File | Where-Object { $_.Name -ne "SHA256SUMS.txt" } | ForEach-Object {
+Get-ChildItem $releaseDir -File | Where-Object { $_.Name -like "*$version*" -and $_.Name -ne "SHA256SUMS.txt" } | ForEach-Object {
     "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash)  $($_.Name)"
 } | Set-Content (Join-Path $releaseDir "SHA256SUMS.txt")
 

@@ -17,7 +17,7 @@ from update_checker import check_for_update
 BASE_DIR = Path(__file__).resolve().parent
 RESOURCE_DIR = Path(getattr(sys, "_MEIPASS", BASE_DIR))
 
-__version__ = "0.1.2"
+__version__ = "0.1.4"
 UPDATE_INFO = check_for_update(__version__)
 
 TOOLS = [

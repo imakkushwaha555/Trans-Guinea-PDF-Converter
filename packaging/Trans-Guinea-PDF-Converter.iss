@@ -1,7 +1,7 @@
 #define MyAppName "Trans-Guinea PDF Converter"
 #define MyAppPublisher "IMakKushwaha"
 #ifndef MyAppVersion
-  #define MyAppVersion "0.1.2"
+  #define MyAppVersion "0.1.4"
 #endif
 #define MyAppExeName "Trans-Guinea PDF Converter.exe"
 

@@ -19,7 +19,7 @@ Password-protected PDFs are supported in every tool: a popup asks for the passwo
 - **PDF to Excel conversion** for extracting detected tables into worksheets.
 - **Merge and split PDF** without any cloud service.
 - **Local and privacy-focused processing**: temporary files only, deleted as soon as the job finishes.
-- **Windows installer and portable release** planned for direct GitHub downloads and WinGet distribution.
+- **Windows installer, portable ZIP, and macOS installers** are available from [GitHub Releases](https://github.com/imakkushwaha555/Trans-Guinea-PDF-Converter/releases/latest).
 
 Search terms: PDF to Word converter, PDF to Excel converter, merge PDF, split PDF, offline PDF tools, local PDF converter, privacy-focused document converter, editable Word from PDF, scanned PDF converter, and Windows PDF converter.
 
@@ -56,7 +56,6 @@ The app opens in its own window (use `python run.py --browser` to open it in you
 
 ```bash
 python -m pip install .
-# For installed package from PyPI: python -m pip install trans-guinea-pdf-converter==0.1.2
 trans-guinea-pdf-converter
 ```
 
@@ -69,11 +68,13 @@ python -m pytest
 
 ## Windows distribution
 
-End users do not need Python or the packages in `requirements.txt` when using a release build. The Windows release bundles the Python runtime and application dependencies into a PyInstaller build, then packages it with an NSIS installer.
+End users do not need Python or the packages in `requirements.txt` when using a release build. The Windows release bundles the Python runtime and application dependencies into a PyInstaller build, then packages it with an Inno Setup installer.
+
+Download the latest [Windows installer](https://github.com/imakkushwaha555/Trans-Guinea-PDF-Converter/releases/latest) for a normal installation, or choose the portable ZIP on the same release page if you cannot install applications. To update an existing Windows installation, download and run the latest setup executable; it uses the same application identity and installation location.
 
 ### Build locally on Windows
 
-Install Python 3.11 or newer and NSIS, then run PowerShell from the project root:
+Install Python 3.11 or newer and Inno Setup 6, then run PowerShell from the project root:
 
 ```powershell
 .\packaging\build_windows.ps1
@@ -83,7 +84,7 @@ The `release/` directory will contain a setup executable and a portable ZIP. The
 
 ### GitHub Releases and WinGet
 
-Create a version tag such as `v0.1.2` and push it to GitHub. The release workflow builds the Windows installer and portable ZIP and attaches both to a GitHub Release. The installer URL and its SHA-256 hash can then be used to create a WinGet manifest. WinGet submissions require a stable package identifier/version and installer metadata, including the installer type, download URL, and SHA-256 hash.
+Pushing a version tag such as `v0.1.4` starts the release workflow, which builds Windows installer/portable ZIP and macOS DMG files and attaches them to a [GitHub Release](https://github.com/imakkushwaha555/Trans-Guinea-PDF-Converter/releases/latest). For WinGet distribution, manifests must be updated with each release's installer URL and SHA-256 hash.
 
 ### Advanced install (PowerShell)
 
@@ -97,18 +98,18 @@ git pull
 python -m pip install .
 trans-guinea-pdf-converter
 
-# From WinGet, once the package is published
+# From WinGet, when the package is available in the community source
 winget install imakkushwaha555.TransGuineaPDFConverter
 
 # Test the local manifest (run once as admin: winget settings --enable LocalManifestFiles)
 winget install --manifest .\packaging\winget
 ```
 
-Before submitting to winget-pkgs, replace `InstallerSha256` in `packaging/winget` with the value from the release's `SHA256SUMS.txt`.
+To update an existing WinGet installation, run `winget upgrade imakkushwaha555.TransGuineaPDFConverter` after the updated manifest is published.
 
 ## macOS distribution
 
-Release builds ship as a `.dmg` for Apple Silicon (`arm64`) and Intel (`x86_64`): open it and drag the app to Applications. The app is unsigned, so on first launch right-click it and choose Open (or allow it under System Settings > Privacy & Security).
+Release builds ship as a `.dmg` for Apple Silicon (`arm64`) and Intel (`x86_64`) on [GitHub Releases](https://github.com/imakkushwaha555/Trans-Guinea-PDF-Converter/releases/latest): open it and drag the app to Applications, replacing the existing copy to update. The app is unsigned, so on first launch right-click it and choose Open (or allow it under System Settings > Privacy & Security).
 
 To build locally on a Mac with Python 3.11+:
 

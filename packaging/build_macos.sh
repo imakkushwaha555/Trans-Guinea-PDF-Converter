@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 version="${RELEASE_VERSION#v}"
 version="${version:-${GITHUB_REF_NAME#v}}"
-version="${version:-0.1.2}"
+version="${version:-0.1.4}"
 
 python3 -m pip install --upgrade pip
 python3 -m pip install ".[build]"
