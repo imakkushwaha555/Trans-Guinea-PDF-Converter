@@ -169,6 +169,18 @@ footer { margin-top: 26px; color: var(--muted); font-size: .78rem; text-align: c
 }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.update-banner {
+    margin: 22px 0 0;
+    padding: 16px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--rose-100);
+    color: var(--ink);
+}
+.update-banner strong { color: var(--wine-900); }
+.update-banner p { margin: 6px 0 10px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.update-banner a { color: var(--wine-700); font-weight: 750; text-decoration: underline; }
+.update-banner a:hover { color: var(--wine-600); }
 .help-search { display: flex; gap: 10px; max-width: 640px; margin-top: 18px; }
 .help-search input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; font: inherit; }
 .help-search .primary { padding: 0 20px; border: 0; border-radius: 12px; color: #fff; background: var(--wine-700); font: inherit; font-weight: 700; cursor: pointer; }

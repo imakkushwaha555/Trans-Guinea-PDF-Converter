@@ -54,6 +54,14 @@
 
     {% block content %}{% endblock %}
 
+    {% if update_info %}
+    <section class="update-banner" aria-label="Update available">
+        <strong>Update available: Trans-Guinea PDF Converter {{ update_info.version }}</strong>
+        <p>{{ update_info.body | truncate(200) }}</p>
+        <a href="{{ update_info.url }}" target="_blank" rel="noopener noreferrer">Download now</a>
+    </section>
+    {% endif %}
+
     <footer>Your files are processed locally and removed as soon as the job finishes. Free and open source under the MIT license.</footer>
 </main>
 <dialog id="passwordDialog" aria-labelledby="passwordTitle">

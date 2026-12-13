@@ -12,9 +12,13 @@ from werkzeug.exceptions import RequestEntityTooLarge
 from help_content import ARTICLES, ISSUES_URL, search as search_help
 from pdf_common import MAX_REQUEST_BYTES, purge_leftover_jobs
 from tools import convert, merge, split
+from update_checker import check_for_update
 
 BASE_DIR = Path(__file__).resolve().parent
 RESOURCE_DIR = Path(getattr(sys, "_MEIPASS", BASE_DIR))
+
+__version__ = "0.1.2"
+UPDATE_INFO = check_for_update(__version__)
 
 TOOLS = [
     {
@@ -60,7 +64,13 @@ def _site_url() -> str:
 
 @app.context_processor
 def inject_site():
-    return {"tools": TOOLS, "site_url": _site_url(), "canonical_url": _site_url() + request.path}
+    return {
+        "tools": TOOLS,
+        "site_url": _site_url(),
+        "canonical_url": _site_url() + request.path,
+        "app_version": __version__,
+        "update_info": UPDATE_INFO,
+    }
 
 
 @app.after_request

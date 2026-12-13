@@ -1,17 +1,21 @@
 import io
+import json
 import tempfile
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
 import pymupdf
 import pytest
 from docx import Document
+from docx.shared import Inches
 
 from app import app
 from pdf_common import TEMP_PREFIX
 from tools.convert import _convert_to_visual_docx
 from tools.split import parse_ranges
 from pdf_common import ConversionError
+from update_checker import check_for_update
 
 
 @pytest.fixture()
@@ -54,6 +58,20 @@ def test_health(client):
     response = client.get("/health")
     assert response.status_code == 200
     assert response.json == {"status": "ok"}
+
+
+def test_update_checker_reports_new_release():
+    release = {
+        "tag_name": "v0.1.3",
+        "html_url": "https://github.com/imakkushwaha555/Trans-Guinea-PDF-Converter/releases/tag/v0.1.3",
+        "body": "Release notes",
+    }
+    with patch("update_checker.urllib.request.urlopen", return_value=io.BytesIO(json.dumps(release).encode())):
+        assert check_for_update("0.1.2") == {
+            "version": "0.1.3",
+            "url": release["html_url"],
+            "body": "Release notes",
+        }
 
 
 def test_requires_file(client):
@@ -159,6 +177,8 @@ def test_visual_docx_contains_page_image(tmp_path):
 
     document = Document(docx_path)
     assert len(document.inline_shapes) == 1
+    assert document.inline_shapes[0].width == Inches(8.5)
+    assert document.inline_shapes[0].height == Inches(11)
 
 
 def _page_texts(pdf_bytes):

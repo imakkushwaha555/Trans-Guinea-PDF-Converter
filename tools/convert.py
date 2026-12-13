@@ -97,7 +97,11 @@ def _convert_to_visual_docx(pdf_path: Path, output_path: Path) -> None:
             section.right_margin = Inches(0)
 
             pixmap = page.get_pixmap(matrix=pymupdf.Matrix(2, 2), alpha=False)
-            document.add_picture(BytesIO(pixmap.tobytes("png")), width=Pt(width_points))
+            document.add_picture(
+                BytesIO(pixmap.tobytes("png")),
+                width=Pt(width_points),
+                height=Pt(height_points),
+            )
     document.save(str(output_path))
 
 
